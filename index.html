@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="T.C. Decorating — Over 33 years of experience providing professional interior and exterior painting, wallpaper hanging, and expert decorating services in Craigavon.">
+  <meta name="theme-color" content="#1e293b">
+  <meta property="og:title" content="T.C. Decorating | Craigavon">
+  <meta property="og:description" content="Over 33 years of experience providing professional interior and exterior painting, wallpaper hanging, and expert decorating services.">
+  <title>T.C. Decorating | Craigavon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1e293b;
+      --primary-dark: color-mix(in srgb, #1e293b 70%, #000);
+      --accent:  #d97706;
+      --ink:     #0d1117;
+      --ink-2:   #1f2933;
+      --gray:    #52606d;
+      --gray-2:  #7b8794;
+      --light:   #f5f6f8;
+      --paper:   #fafbfc;
+      --white:   #ffffff;
+      --mobile-bar-h: 68px;
+      --line:    rgba(13,17,23,0.08);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--paper);
+    }
+
+    .serif {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-feature-settings: "ss01", "ss02";
+      letter-spacing: -0.01em;
+    }
+
+    /* ── LOADING SCREEN ────── */
+    .loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-mark {
+      width: 56px; height: 56px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── REVEAL ANIMATIONS ─────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-stagger.is-visible > * { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .reveal-stagger.is-visible > *:nth-child(1) { animation-delay: 0s; }
+    .reveal-stagger.is-visible > *:nth-child(2) { animation-delay: 0.12s; }
+    .reveal-stagger.is-visible > *:nth-child(3) { animation-delay: 0.24s; }
+    .reveal-stagger.is-visible > *:nth-child(4) { animation-delay: 0.36s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heroIn {
+      0%   { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(8px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes shimmerSlow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes floatPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes kenBurns {
+      0%   { transform: scale(1.0) translate(0, 0); }
+      100% { transform: scale(1.08) translate(-1%, -1%); }
+    }
+    @keyframes countUp { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes underline-grow {
+      0%   { transform: scaleX(0); transform-origin: left; }
+      100% { transform: scaleX(1); transform-origin: left; }
+    }
+    .reveal.is-visible .ul-anim {
+      animation: underline-grow 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: scaleX(0);
+    }
+
+    .icon { display: inline-block; vertical-align: middle; line-height: 0; }
+    .icon svg { display: block; width: 1em; height: 1em; fill: currentColor; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    .nav {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 1.75rem; z-index: 30;
+      animation: heroIn 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nav-brand {
+      color: #fff; font-size: 1.05rem; font-weight: 700; text-decoration: none;
+      letter-spacing: 0.04em; text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+      text-transform: uppercase;
+    }
+    .nav-brand::before {
+      content: ''; display: inline-block; width: 28px; height: 1px;
+      background: rgba(255,255,255,0.5); margin-right: 0.7rem;
+      vertical-align: middle;
+    }
+    .nav-actions { display: flex; gap: 0.55rem; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; color: #fff;
+      font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.55rem 1.05rem; border-radius: 2px;
+      transition: background 0.3s, transform 0.3s, border-color 0.3s;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); transform: translateY(-1px); }
+    .nav-btn.wa { background: #25D366; border-color: #25D366; }
+    .nav-btn.wa:hover { background: #1ebe57; border-color: #1ebe57; }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 5rem 1.5rem 5rem; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=85');
+      background-size: cover; background-position: center; z-index: 0;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(168deg, rgba(8,10,14,0.75) 0%, rgba(8,10,14,0.45) 48%, rgba(8,10,14,0.82) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 760px;
+      animation: heroIn 1.1s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      color: rgba(255,255,255,0.85); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; width: 32px; height: 1px; background: rgba(255,255,255,0.45);
+    }
+    .hero h1 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 900; color: #fff;
+      line-height: 1.04; margin-bottom: 1.3rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      letter-spacing: -0.025em;
+    }
+    .hero-motto {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem); color: rgba(255,255,255,0.92);
+      margin-bottom: 2.5rem; max-width: 560px; margin-left: auto; margin-right: auto;
+      line-height: 1.5;
+    }
+    .hero-motto::before, .hero-motto::after {
+      content: '"'; font-size: 1.3em; color: var(--accent); opacity: 0.7;
+      margin: 0 0.15em; font-style: normal;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.92rem; font-weight: 700; padding: 1rem 2.1rem;
+      border-radius: 2px; text-decoration: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.32);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s, background 0.3s;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+      background-size: 200% 100%;
+      transition: background-position 0.6s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.4); }
+    .btn:hover::before { background-position: -100% 0; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-wa:hover { background: #1ebe57; }
+    .btn-call { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
+    .btn-call:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+    .scroll-cue {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.55); font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; z-index: 1;
+      animation: cueBounce 2.5s ease-in-out infinite;
+    }
+    .scroll-cue::after {
+      content: ''; display: block; width: 1px; height: 32px;
+      margin: 0.7rem auto 0; background: rgba(255,255,255,0.4);
+    }
+    @keyframes cueBounce {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.55; }
+      50%      { transform: translate(-50%, 8px); opacity: 0.9; }
+    }
+
+    /* ── SECTION HEAD ─────────────────────────────────────── */
+    .section-head { text-align: center; margin-bottom: 3rem; max-width: 580px; margin-left: auto; margin-right: auto; }
+    .section-head .eyebrow {
+      display: inline-block; color: var(--accent); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.32em; text-transform: uppercase; margin-bottom: 0.9rem;
+      position: relative; padding-bottom: 0.65rem;
+    }
+    .section-head .eyebrow::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%); width: 28px; height: 1px;
+      background: var(--accent);
+    }
+    .section-head h2 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; color: var(--ink);
+      margin-bottom: 0.75rem; letter-spacing: -0.025em; line-height: 1.15;
+    }
+    .section-head p { color: var(--gray); font-size: 1rem; line-height: 1.65; }
+
+    /* ── ABOUT / DESCRIPTION ─────────────────────────────── */
+    .about {
+      background: var(--white); padding: 5rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .about-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .about-mark {
+      display: block; margin: 0 auto 1.5rem; width: 40px; height: 1px;
+      background: var(--accent);
+    }
+    .about-inner h2 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 1.2rem; letter-spacing: -0.015em;
+    }
+    .about-text {
+      color: var(--gray); font-size: 1rem; line-height: 1.85; white-space: pre-line;
+      font-weight: 400;
+    }
+
+    /* ── STATS ───────────────────────────────────────────── */
+    .stats {
+      background: var(--ink); padding: 4rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .stats::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--primary) 30%, transparent) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmerSlow 8s linear infinite;
+      pointer-events: none;
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      max-width: 900px; margin: 0 auto; text-align: center; position: relative;
+    }
+    .stat-num {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; color: #fff;
+      line-height: 1; letter-spacing: -0.035em;
+    }
+    .reveal-stagger.is-visible .stat-num {
+      animation: countUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stat-divider {
+      width: 24px; height: 1px; background: var(--accent);
+      margin: 0.9rem auto 0.7rem;
+    }
+    .stat-lbl {
+      font-size: 0.7rem; color: rgba(255,255,255,0.7); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+    }
+
+    /* ── SERVICES ────────────────────────────────────────── */
+    .services { padding: 6rem 1.5rem; background: var(--paper); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 960px; margin: 0 auto;
+    }
+    .svc-card {
+      background: var(--white); border: 1px solid var(--line);
+      padding: 2.3rem 1.9rem; transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative; overflow: hidden;
+    }
+    .svc-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(13,17,23,0.1);
+      border-color: transparent;
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-num {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 2.6rem; font-weight: 700; color: var(--primary);
+      line-height: 1; opacity: 0.18; margin-bottom: 1rem; letter-spacing: -0.04em;
+    }
+    .svc-card h3 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 0.65rem; letter-spacing: -0.01em;
+    }
+    .svc-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.6; }
+
+    /* ── PROCESS ─────────────────────────────────────────── */
+    .process { padding: 6rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--line); }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto;
+    }
+    .process-step { text-align: center; position: relative; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 1.2rem;
+      background: var(--white); color: var(--primary); border: 1.5px solid var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Inter', -apple-system, sans-serif; font-weight: 700; font-size: 1.4rem;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .process-step:hover .step-num {
+      background: var(--primary); color: #fff; transform: scale(1.08);
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .process-step h4 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 0.5rem; letter-spacing: -0.01em;
+    }
+    .process-step p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── WHY US ──────────────────────────────────────────── */
+    .why { padding: 6rem 1.5rem; background: var(--light); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 3rem auto 0; text-align: center;
+    }
+    .why-item .why-icon {
+      width: 44px; height: 44px; margin: 0 auto 1rem; color: var(--primary);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .why-item:hover .why-icon { transform: scale(1.15) translateY(-2px); }
+    .why-item h4 { font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+    .why-item p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── REVIEWS ─────────────────────────────────────────── */
+    .reviews { padding: 6rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--line); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 960px; margin: 0 auto;
+    }
+    .review-card {
+      background: var(--paper); border: 1px solid var(--line);
+      padding: 2rem 1.75rem; border-radius: 2px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stars { display: flex; gap: 0.15rem; color: var(--accent); margin-bottom: 1rem; }
+    .stars svg { width: 16px; height: 16px; fill: currentColor; }
+    .review-text { color: var(--ink-2); font-size: 0.94rem; font-style: italic; margin-bottom: 1.5rem; line-height: 1.6; }
+    .review-footer { display: flex; align-items: center; justify-content: space-between; }
+    .review-name { font-size: 0.84rem; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.68rem; font-weight: 600; color: #16803d;
+      background: #f0fdf4; padding: 0.2rem 0.5rem; border-radius: 2px;
+    }
+    .verified-badge svg { width: 13px; height: 13px; fill: #15803d; }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .cta { padding: 6rem 1.5rem; text-align: center; position: relative; overflow: hidden; background: var(--primary); }
+    .cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--primary) 18%, transparent) 0%, transparent 60%);
+    }
+    .cta-eyebrow {
+      display: inline-block; color: var(--accent); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.32em; text-transform: uppercase; margin-bottom: 1.2rem;
+      position: relative; z-index: 1;
+    }
+    .cta h2 {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 800; color: #fff;
+      margin-bottom: 1rem; max-width: 580px; margin-left: auto; margin-right: auto;
+      letter-spacing: -0.025em; position: relative; z-index: 1;
+    }
+    .cta-sub {
+      color: rgba(255,255,255,0.78); font-size: 1rem; margin-bottom: 2.5rem;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+      position: relative; z-index: 1; line-height: 1.7;
+    }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; position: relative; z-index: 1; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .footer { background: #0d1117; color: #fff; padding: 4rem 1.5rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer p { font-size: 0.95rem; }
+
+    /* ── FLOATING WHATSAPP ───────────────────────────────── */
+    .float-wa {
+      position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 99;
+      width: 54px; height: 54px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+      transition: transform 0.3s; animation: floatPulse 3s infinite ease-in-out;
+    }
+    .float-wa:hover { transform: scale(1.08) translateY(-2px); }
+    .float-wa svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ── MOBILE FIXED BAR ────────────────────────────────── */
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); display: none;
+      padding: 0.6rem 0.85rem calc(0.6rem + env(safe-area-inset-bottom)); gap: 0.6rem;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-bar a {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      gap: 0.45rem; border-radius: 2px; font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .mobile-bar .m-call { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); }
+    .mobile-bar .m-wa { background: #25D366; color: #fff; }
+    .mobile-bar svg { width: 18px; height: 18px; }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .float-wa { display: none; }
+      .mobile-bar { display: flex; }
+      body { padding-bottom: var(--mobile-bar-h); }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 1.1rem 1.1rem; }
+      .nav-brand::before { display: none; }
+      .nav-btn span.label { display: none; }
+      .nav-btn { padding: 0.55rem 0.7rem; }
+      .stats-inner { gap: 0.6rem; }
+      .stat-num { font-size: 1.9rem; }
+      .stat-lbl { font-size: 0.62rem; letter-spacing: 0.12em; }
+      .hero { padding: 5rem 1.1rem 4.5rem; min-height: 95vh; }
+      .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.25em; margin-bottom: 1.5rem; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero-motto { font-size: 1rem; margin-bottom: 2rem; }
+      .btn { width: 100%; justify-content: center; padding: 0.95rem 1.5rem; font-size: 0.88rem; }
+      .section-head { margin-bottom: 2.2rem; }
+      .section-head h2 { font-size: 1.65rem; }
+      .about, .services, .process, .why, .reviews, .cta { padding: 4.5rem 1.1rem; }
+      .why-grid { gap: 1.4rem; margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-mark"></div>
+</div>
+
+<a href="https://wa.me/447752858640" class="float-wa" target="_blank" rel="noopener" title="Contact us on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.973 0c3.184.001 6.177 1.239 8.426 3.49 2.248 2.25 3.483 5.245 3.482 8.426-.003 6.625-5.34 11.973-11.918 11.973-2.01-.001-3.988-.507-5.742-1.47L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.637-1.03-5.114-2.904-6.992C16.546 1.832 14.07 1.8 11.973 1.8c-5.437 0-9.865 4.42-9.867 9.865-.001 1.687.458 3.328 1.328 4.77L2.454 21.06l4.193-1.906zM17.476 14.2c-.3-.15-1.772-.874-2.046-.973-.274-.1-.474-.15-.674.15-.2.3-.773.973-.948 1.173-.175.2-.35.225-.65.075-.3-.15-1.263-.465-2.407-1.485-.89-.794-1.49-1.774-1.665-2.074-.175-.3-.019-.462.13-.611.135-.134.3-.35.45-.525.15-.175.2-.3.3-.5s.05-.375-.025-.525C9.9 8.925 9.325 7.525 9.088 6.962c-.232-.56-.468-.485-.644-.494-.165-.008-.354-.01-.543-.01-.19 0-.499.07-.761.353-.262.283-1.002.98-1.002 2.39 0 1.41 1.028 2.77 1.171 2.96.143.19 2.023 3.09 4.899 4.33 2.136.92 2.871.986 3.829.744.575-.146 1.772-.724 2.022-1.414.25-.69.25-1.285.175-1.414-.075-.13-.275-.205-.575-.355z"/></svg>
+</a>
+
+<div class="mobile-bar">
+  <a href="tel:07752858640" class="m-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call Us
+  </a>
+  <a href="https://wa.me/447752858640" class="m-wa" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 5.36 1.82H12a8.94 8.94 0 0 0 5.6-15.23z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  
+  <nav class="nav">
+    <a href="#" class="nav-brand">T.C. Decorating</a>
+    <div class="nav-actions">
+      <a href="https://wa.me/447752858640" class="nav-btn wa" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 5.36 1.82H12a8.94 8.94 0 0 0 5.6-15.23z"/></svg></span>
+        <span class="label">WhatsApp</span>
+      </a>
+      <a href="tel:07752858640" class="nav-btn">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="label">Call Now</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Professional Painter &amp; Decorator</span>
+    <h1>T.C. Decorating</h1>
+    <p class="hero-motto">Over 33 years of professional experience delivering premium interior &amp; exterior painting, wallpapering, and bespoke finishes.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/447752858640" class="btn btn-wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:#fff;"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 5.36 1.82H12a8.94 8.94 0 0 0 5.6-15.23z"/></svg>
+        Get a Free Quote
+      </a>
+      <a href="tel:07752858640" class="btn btn-call">Call Us</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">View Services</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner reveal">
+    <span class="about-mark"></span>
+    <h2>A local professional decorator you can rely on, with no high-pressure tactics</h2>
+    <p class="about-text">
+      Led by Tom Cullen, a qualified professional with over 33 years of experience, T.C. Decorating is dedicated to transforming your residential or small commercial property with absolute care and precision. 
+      
+      We pride ourselves on providing a friendly, clean, and highly reliable service from the initial consultation to the final brushstroke. With 90% of our domestic clients returning to us for future projects, you can rest assured that your home is in safe, expert hands.
+    </p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner reveal reveal-stagger">
+    <div>
+      <div class="stat-num">33+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-lbl">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">90%</div>
+      <div class="stat-divider"></div>
+      <div class="stat-lbl">Repeat Customers</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-divider"></div>
+      <div class="stat-lbl">Quality &amp; Clean Finish</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our Services</span>
+    <h2>Expert Workmanship</h2>
+    <p>Providing pristine decorating, painting, and surface refinement across Craigavon and surrounding areas.</p>
+  </div>
+
+  <div class="services-grid reveal reveal-stagger">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <h3>Painting &amp; Decorating</h3>
+      <p>Flawless interior wall painting, woodwork trim, coving, and durable exterior painting that shields your home from weather damage.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <h3>Wallpaper Hanging &amp; Stripping</h3>
+      <p>Meticulous wallpaper stripping and precise alignment for new pattern installations, accent walls, and complete bedroom renovations.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <h3>Varnishing &amp; Staining</h3>
+      <p>Premium woodwork treatment, staining, and varnishing solutions designed to bring out the natural elegance and longevity of your wood surfaces.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-head reveal">
+    <span class="eyebrow">Process</span>
+    <h2>How We Work</h2>
+    <p>A straightforward, stress-free journey to refreshing your home or workspace</p>
+  </div>
+
+  <div class="process-grid reveal reveal-stagger">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>Get in Touch</h4>
+      <p>Call or text Tom on WhatsApp. We reply promptly to discuss your vision and ideas.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>Free Estimate &amp; Advice</h4>
+      <p>We provide a reliable cost evaluation and professional guidance entirely tailored to your needs, free of charge.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>Pristine Execution</h4>
+      <p>We work efficiently, tidy up thoroughly, and execute the job to an exceptional standard with high attention to detail.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="section-head reveal">
+    <span class="eyebrow">Why Choose Us</span>
+    <h2>Excellence as Standard</h2>
+    <p>A stellar local reputation earned over three decades of reliable craftsmanship and honest service</p>
+  </div>
+
+  <div class="why-grid reveal reveal-stagger">
+    <div class="why-item">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h4>Friendly &amp; Professional</h4>
+      <p>A trusted gentleman who values your privacy, listens to your goals, and communicates clearly at every stage.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+      </div>
+      <h4>Affordable &amp; Upfront</h4>
+      <p>Fair, highly competitive pricing with absolutely no hidden extras or pushy upsells. You get honest values.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h4>Immaculate &amp; Clean Finish</h4>
+      <p>We strictly respect your space, use proper protective sheeting, and leave your property perfectly clean after ourselves.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="section-head reveal">
+    <span class="eyebrow">Testimonials</span>
+    <h2>What Our Customers Say</h2>
+    <p>Real feedback from local property owners who have experienced our professional standards.</p>
+  </div>
+
+  <div class="reviews-grid reveal reveal-stagger">
+    <div class="review-card">
+      <div class="stars">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+      </div>
+      <p class="review-text">"Great local reliable professional. Tom has just finished wallpapering our child's bedroom. A true gentleman, reliable and professional tradesman. Would recommend highly."</p>
+      <div class="review-footer">
+        <div class="review-name">LeeW-379, Craigavon</div>
+        <div class="verified-badge">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 1.5 2.9.2 1.5 2.5 2.5 1.5.2 2.9 1.5 2.6-1.5 2.6-.2 2.9-2.5 1.5-1.5 2.5-2.9.2-2.6 1.5-2.6-1.5-2.9-.2-1.5-2.5-2.5-1.5-.2-2.9L1 10l1.5-2.6.2-2.9 2.5-1.5L6.7 1z"/></svg>
+          Verified
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <span class="cta-eyebrow">Contact Us</span>
+  <h2>Ready to transform your home with a fresh look?</h2>
+  <p class="cta-sub">We are booking projects now for full house painting, wallpapering, and wood staining. Reach out today for your free, friendly quote and advice.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/447752858640" class="btn btn-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:#fff;"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 5.36 1.82H12a8.94 8.94 0 0 0 5.6-15.23z"/></svg>
+      Message on WhatsApp
+    </a>
+    <a href="tel:07752858640" class="btn btn-call">Call 07752 858640</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>T.C. Decorating</strong></p>
+  <p style="margin-top:0.5rem;">Craigavon &bull; <a href="tel:07752858640" style="color:#fff; text-decoration:none;">07752 858640</a></p>
+  <p style="margin-top:1.2rem; font-size:0.72rem; opacity:0.6; letter-spacing:0.1em; text-transform:uppercase;">&copy; T.C. Decorating</p>
+</footer>
+
+<script>
+(function () {
+  function hideLoader() {
+    var el = document.getElementById('loader');
+    if (el) el.classList.add('hidden');
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(hideLoader, 100);
+  } else {
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(hideLoader, 100);
+    });
+  }
+  setTimeout(hideLoader, 1600);
+
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+
+</body>
+</html>
